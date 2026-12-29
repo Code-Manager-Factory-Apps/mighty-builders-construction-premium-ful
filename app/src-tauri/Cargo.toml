@@ -1,0 +1,17 @@
+[package]
+name = "mighty-builders-construction"
+version = "1.0.0"
+description = "Mighty Builders Construction"
+authors = ["Mighty Builders"]
+edition = "2021"
+
+[lib]
+name = "mighty_builders_construction_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+dirs = "6"
+tauri = { version = "2", features = [] }

@@ -1,0 +1,40 @@
+mod certificates;
+
+use tauri::{menu::{Menu, MenuItem, Submenu}, AppHandle, Manager};
+
+#[tauri::command]
+fn open_certificate_folder() -> Result<(), String> { certificates::open_folder() }
+
+#[tauri::command]
+fn toggle_fullscreen(window: tauri::WebviewWindow) -> Result<bool, String> {
+    let fullscreen = !window.is_fullscreen().map_err(|error| error.to_string())?;
+    window.set_fullscreen(fullscreen).map_err(|error| error.to_string())?;
+    Ok(fullscreen)
+}
+
+fn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
+    let open = MenuItem::with_id(app, "open_certificates", "Open certificate folder", true, None::<&str>)?;
+    let fullscreen = MenuItem::with_id(app, "toggle_fullscreen", "Toggle fullscreen", true, Some("F11"))?;
+    let quit = MenuItem::with_id(app, "quit", "Quit", true, Some("CmdOrCtrl+Q"))?;
+    let file = Submenu::with_items(app, "File", true, &[&open, &fullscreen, &quit])?;
+    Menu::with_items(app, &[&file])
+}
+
+fn handle_menu(app: &AppHandle, id: &str) {
+    match id {
+        "open_certificates" => { let _ = certificates::open_folder(); }
+        "toggle_fullscreen" => if let Some(window) = app.get_webview_window("main") { let current = window.is_fullscreen().unwrap_or(false); let _ = window.set_fullscreen(!current); },
+        "quit" => app.exit(0),
+        _ => {}
+    }
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .menu(|app| build_menu(app))
+        .on_menu_event(|app, event| handle_menu(app, event.id().as_ref()))
+        .invoke_handler(tauri::generate_handler![certificates::export_certificate, open_certificate_folder, toggle_fullscreen])
+        .run(tauri::generate_context!())
+        .expect("error while running Mighty Builders Construction");
+}
