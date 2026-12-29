@@ -41,7 +41,12 @@ fn open_path(path: &Path) -> Result<(), String> {
     std::process::Command::new("open").arg(path).spawn().map(|_| ()).map_err(|error| format!("Could not open certificate folder: {error}"))
 }
 
-#[cfg(all(unix, not(target_os = "macos")))]
+#[cfg(all(unix, not(any(target_os = "macos", target_os = "android", target_os = "ios"))))]
 fn open_path(path: &Path) -> Result<(), String> {
     std::process::Command::new("xdg-open").arg(path).spawn().map(|_| ()).map_err(|error| format!("Could not open certificate folder: {error}"))
+}
+
+#[cfg(any(target_os = "android", target_os = "ios"))]
+fn open_path(_path: &Path) -> Result<(), String> {
+    Err("Opening the certificate folder is not supported on mobile.".to_string())
 }
