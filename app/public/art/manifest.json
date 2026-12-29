@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "basePath": "./art/",
+  "assets": {
+    "title": {
+      "path": "title.webp",
+      "type": "illustration",
+      "width": 1280,
+      "height": 720,
+      "bytes": 60590,
+      "mimeType": "image/webp",
+      "source": "title_raw_1798551519909.jpg"
+    },
+    "splash": {
+      "path": "splash.webp",
+      "type": "illustration",
+      "width": 1280,
+      "height": 720,
+      "bytes": 43424,
+      "mimeType": "image/webp",
+      "source": "splash_raw_1798551516607.jpg"
+    },
+    "quarry": {
+      "path": "quarry.webp",
+      "type": "illustration",
+      "width": 640,
+      "height": 400,
+      "bytes": 39540,
+      "mimeType": "image/webp",
+      "source": "quarry_raw_1798551517174.jpg"
+    },
+    "road": {
+      "path": "road.webp",
+      "type": "illustration",
+      "width": 640,
+      "height": 400,
+      "bytes": 9430,
+      "mimeType": "image/webp",
+      "source": "procedural-fallback (road_raw 503)"
+    },
+    "skyline": {
+      "path": "skyline.webp",
+      "type": "illustration",
+      "width": 640,
+      "height": 400,
+      "bytes": 42288,
+      "mimeType": "image/webp",
+      "source": "skyline_raw_1798551518219.jpg"
+    },
+    "snow": {
+      "path": "snow.webp",
+      "type": "illustration",
+      "width": 640,
+      "height": 400,
+      "bytes": 45470,
+      "mimeType": "image/webp",
+      "source": "snow_raw_1798551517936.jpg"
+    },
+    "gold": {
+      "path": "gold.webp",
+      "type": "illustration",
+      "width": 640,
+      "height": 400,
+      "bytes": 34082,
+      "mimeType": "image/webp",
+      "source": "gold_raw_1798551522524.jpg"
+    },
+    "app-icon": {
+      "path": "app-icon.png",
+      "type": "icon",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1086440,
+      "mimeType": "image/png",
+      "source": "app_icon_raw_1798551526040.jpg"
+    },
+    "border": {
+      "path": "border.png",
+      "type": "border",
+      "width": 1200,
+      "height": 850,
+      "bytes": 7114,
+      "mimeType": "image/png"
+    },
+    "seal": {
+      "path": "seal.png",
+      "type": "seal",
+      "width": 512,
+      "height": 512,
+      "bytes": 61672,
+      "mimeType": "image/png"
+    },
+    "icons": {
+      "path": "icons.png",
+      "type": "atlas",
+      "width": 512,
+      "height": 256,
+      "bytes": 27568,
+      "mimeType": "image/png"
+    },
+    "gravel": {
+      "path": "gravel.webp",
+      "type": "texture",
+      "width": 512,
+      "height": 512,
+      "bytes": 2664,
+      "mimeType": "image/webp",
+      "tileable": true
+    },
+    "dirt": {
+      "path": "dirt.webp",
+      "type": "texture",
+      "width": 512,
+      "height": 512,
+      "bytes": 1888,
+      "mimeType": "image/webp",
+      "tileable": true
+    },
+    "snow-tile": {
+      "path": "snow-tile.webp",
+      "type": "texture",
+      "width": 512,
+      "height": 512,
+      "bytes": 1300,
+      "mimeType": "image/webp",
+      "tileable": true
+    }
+  },
+  "atlas": {
+    "image": "icons",
+    "width": 512,
+    "height": 256,
+    "cellWidth": 128,
+    "cellHeight": 128,
+    "columns": 4,
+    "rows": 2,
+    "frames": {
+      "sound-on": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "sound-off": {
+        "x": 128,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "star": {
+        "x": 256,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "badge": {
+        "x": 384,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "reset": {
+        "x": 0,
+        "y": 128,
+        "w": 128,
+        "h": 128
+      },
+      "fullscreen": {
+        "x": 128,
+        "y": 128,
+        "w": 128,
+        "h": 128
+      },
+      "gear": {
+        "x": 256,
+        "y": 128,
+        "w": 128,
+        "h": 128
+      },
+      "folder": {
+        "x": 384,
+        "y": 128,
+        "w": 128,
+        "h": 128
+      }
+    }
+  }
+}
